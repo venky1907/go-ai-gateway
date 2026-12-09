@@ -59,6 +59,21 @@ go run main.go
 
 ## Roadmap (v2)
 * [ ] Exact BPE tokenization via `tiktoken-go` (`cl100k_base` / `o200k_base`)
+
+
+
+
+High-Level Map of main.go
+
+
+Part	Lines	Component Name	Single Responsibility
+1	1–17	Package & Imports	Pulls in Go standard library packages for HTTP, JSON, SHA-256 hashing, and thread locking.
+2	19–39	Wire-Protocol Data Models	Defines OpenAI-compatible JSON structs (Message, ChatRequest, ChatResponse).
+3	41–63	Thread-Safe Response Cache	Wraps a Go map with sync.RWMutex so concurrent requests can read/write safely.
+4	65–107	Token, Compression & Hashing Helpers	Counts tokens, compacts dynamic JSON without touching system prompts, and creates SHA-256 keys.
+5	109–113	COGS / Dollar Cost Calculator	Converts input and output token counts into exact USD spent or saved.
+6	115–209	HTTP Server & Request Pipeline (main)	Exposes the mock LLM endpoint and the main /v1/chat/completions proxy pipeline.
+
 * [ ] Real-time Server-Sent Events (`SSE`) streaming proxy with `http.Flusher` & `TTFT` tracking
 * [ ] Complexity-based model router (`Budget/Fast` vs. `Frontier Reasoning`)
 * [ ] Semantic embedding cache backed by Redis
